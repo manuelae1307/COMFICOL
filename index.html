@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>COMFICOL – Compañía Financiera de Colombia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg-dark: #0b1220;
+      --accent:  #fbbf24;
+      --text-main: #111827;
+      --text-soft: #4b5563;
+      --bg-light: #f9fafb;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      background: radial-gradient(circle at top left, #1f2937 0, #020617 55%);
+      color: white;
+      padding: 24px 20px 60px;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+    .logo-mark {
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      font-size: 18px;
+    }
+    .logo-sub {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      opacity: 0.7;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+      opacity: 0.85;
+    }
+    .nav-links a:hover { opacity: 1; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.8fr);
+      gap: 32px;
+      align-items: center;
+    }
+    .hero-title {
+      font-size: clamp(32px, 4vw, 40px);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .hero-subtitle {
+      font-size: 16px;
+      color: #e5e7eb;
+      max-width: 520px;
+      margin-bottom: 24px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      font-size: 11px;
+      background: rgba(15,23,42,0.7);
+      border-radius: 999px;
+      border: 1px solid rgba(249,250,251,0.06);
+      margin-bottom: 14px;
+    }
+    .hero-badge-dot {
+      width: 7px; height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+    .hero-cta {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-primary {
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #111827;
+      font-weight: 600;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: transparent;
+      color: #e5e7eb;
+      font-size: 14px;
+      border: 1px solid rgba(156,163,175,0.7);
+      cursor: pointer;
+    }
+
+    .hero-card {
+      background: rgba(15,23,42,0.88);
+      border-radius: 18px;
+      padding: 22px 20px;
+      border: 1px solid rgba(148,163,184,0.4);
+      color: #e5e7eb;
+      font-size: 13px;
+    }
+    .hero-card-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .hero-metric {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(148,163,184,0.35);
+    }
+    .hero-metric strong { font-size: 18px; }
+
+    main section {
+      padding: 50px 20px 40px;
+    }
+    .section-header {
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      font-size: 11px;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      margin-top: 12px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px 16px;
+      box-shadow: 0 6px 20px rgba(15,23,42,0.04);
+      border: 1px solid #e5e7eb;
+      font-size: 14px;
+    }
+    .card-title {
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .muted { color: var(--text-soft); }
+
+    .process-steps {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 16px;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+    .process-steps li {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px 14px;
+      border: 1px solid #e5e7eb;
+    }
+    .process-step-num {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .2em;
+    }
+
+    .faq-item {
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    .faq-item strong { display:block; margin-bottom:4px; }
+
+    .contact-box {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px 18px;
+      border: 1px solid #e5e7eb;
+      font-size: 14px;
+      display: grid;
+      gap: 10px;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      header {
+        padding-bottom: 40px;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="nav">
+      <div>
+        <div class="logo-mark">COMFICOL</div>
+        <div class="logo-sub">Compañía Financiera de Colombia</div>
+      </div>
+      <nav class="nav-links">
+        <a href="#quienes">Quiénes somos</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+
+    <div class="hero">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Operaciones respaldadas por activos reales
+        </div>
+        <h1 class="hero-title">Financiación e inversión con disciplina y respaldo real.</h1>
+        <p class="hero-subtitle">
+          En COMFICOL estructuramos soluciones de crédito e inversión para
+          empresarios e inversionistas que buscan rentabilidad con control del riesgo.
+        </p>
+        <div class="hero-cta">
+          <button class="btn-primary">Agendar una llamada</button>
+          <button class="btn-secondary">Descargar presentación</button>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div class="hero-card-title">Resumen de la propuesta</div>
+        <p class="muted">
+          Plataformas de crédito respaldadas por activos inmobiliarios y flujos
+          reales, con estructuras diseñadas para proteger al inversionista y
+          alinear incentivos con el deudor.
+        </p>
+        <div class="hero-metric">
+          <div>
+            <div class="muted" style="font-size:12px;">Objetivo rentabilidad</div>
+            <strong>EA 18–24%</strong>
+          </div>
+          <div>
+            <div class="muted" style="font-size:12px;">Plazo objetivo</div>
+            <strong>12–36 meses</strong>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="quienes">
+    <div class="container">
+      <div class="section-header">Quiénes somos</div>
+      <h2 class="section-title">Compañía Financiera de Colombia</h2>
+      <p class="muted">
+        COMFICOL nace para conectar proyectos sólidos con capital inteligente.
+        Diseñamos operaciones respaldadas por activos, con estructuras claras,
+        documentos robustos y seguimiento permanente, para que cada parte
+        entienda dónde está el riesgo y cómo se gestiona.
+      </p>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="container">
+      <div class="section-header">Servicios</div>
+      <h2 class="section-title">Lo que hacemos</h2>
+      <div class="section-grid">
+        <div class="card">
+          <div class="card-title">Crédito estructurado</div>
+          <p class="muted">Soluciones de financiación para empresas y proyectos
+            respaldadas por activos inmobiliarios y flujos contractuales.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Plataformas de inversión</div>
+          <p class="muted">Vehículos privados que permiten a inversionistas acceder
+            a retornos atractivos con estructuras claras de garantía.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Estructuración fiduciaria</div>
+          <p class="muted">Diseño de fideicomisos, garantías y flujos de pago para
+            proteger tanto al deudor como al inversionista.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Asesoría financiera</div>
+          <p class="muted">Acompañamiento a familias empresarias y compañías en la
+            organización y financiación de su patrimonio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proceso">
+    <div class="container">
+      <div class="section-header">Proceso</div>
+      <h2 class="section-title">Cómo trabajamos</h2>
+      <ul class="process-steps">
+        <li>
+          <div class="process-step-num">Paso 1</div>
+          <strong>Diagnóstico</strong>
+          <p class="muted">Entendemos la necesidad, el proyecto y los activos que
+            respaldan la operación.</p>
+        </li>
+        <li>
+          <div class="process-step-num">Paso 2</div>
+          <strong>Estructuración</strong>
+          <p class="muted">Definimos monto, plazo, garantías, vehículo jurídico y
+            responsables.</p>
+        </li>
+        <li>
+          <div class="process-step-num">Paso 3</div>
+          <strong>Formalización</strong>
+          <p class="muted">Contratos, documentos, fiducias y puesta en marcha de la
+            operación.</p>
+        </li>
+        <li>
+          <div class="process-step-num">Paso 4</div>
+          <strong>Seguimiento</strong>
+          <p class="muted">Monitoreo permanente de flujos, garantías y
+            reportes a las partes.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-header">Preguntas frecuentes</div>
+      <h2 class="section-title">Lo que suelen preguntarnos</h2>
+      <div class="section-grid">
+        <div>
+          <div class="faq-item">
+            <strong>¿Qué tipo de garantías utilizan?</strong>
+            <span class="muted">Principalmente garantías inmobiliarias y cesión
+              de flujos contractuales, según la naturaleza de cada proyecto.</span>
+          </div>
+          <div class="faq-item">
+            <strong>¿Trabajan solo en Colombia?</strong>
+            <span class="muted">Las operaciones se originan en Colombia, con
+              posibilidad de vincular inversionistas locales e internacionales.</span>
+          </div>
+        </div>
+        <div>
+          <div class="faq-item">
+            <strong>¿Montos mínimos de inversión?</strong>
+            <span class="muted">Los tickets mínimos dependen de cada vehículo o
+              plataforma, pero pueden estructurarse alternativas a la medida.</span>
+          </div>
+          <div class="faq-item">
+            <strong>¿Cómo se gestionan los riesgos?</strong>
+            <span class="muted">A través de análisis de crédito, valoración de
+              activos, estructuras fiduciarias y seguimiento permanente.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="container">
+      <div class="section-header">Contacto</div>
+      <h2 class="section-title">Hablemos de tu proyecto</h2>
+      <div class="contact-grid">
+        <div class="contact-box">
+          <p class="muted">
+            Cuéntanos brevemente tu necesidad de financiación o inversión y uno
+            de nuestros asesores se pondrá en contacto contigo.
+          </p>
+          <p><strong>Correo:</strong> info@comficol.com</p>
+          <p><strong>Teléfono / WhatsApp:</strong> +57 (xxx) xxx xxxx</p>
+          <p><strong>Ubicación:</strong> Bogotá, Colombia</p>
+        </div>
+        <div class="contact-box">
+          <form>
+            <label>Nombre<br><input type="text" name="nombre" placeholder="Tu nombre completo"></label><br><br>
+            <label>Correo electrónico<br><input type="email" name="email" placeholder="tunombre@correo.com"></label><br><br>
+            <label>Mensaje<br><textarea name="mensaje" placeholder="Cuéntanos brevemente tu proyecto o interés."></textarea></label><br><br>
+            <button type="submit" class="btn-primary">Enviar mensaje</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2025 COMFICOL – Compañía Financiera de Colombia. Todos los derechos reservados.
+</footer>
+</body>
+</html>
